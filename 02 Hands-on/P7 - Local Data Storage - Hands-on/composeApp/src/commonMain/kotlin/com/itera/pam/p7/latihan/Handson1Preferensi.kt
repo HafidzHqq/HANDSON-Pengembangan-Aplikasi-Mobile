@@ -34,11 +34,12 @@ fun Handson1Screen(database: AppDatabase) {
     var jumlah by remember { mutableStateOf(0L) }
 
     LaunchedEffect(Unit) {
-        val nilaiLama = database.preferensiQueries.selectByKey(KEY_JUMLAH_DIBUKA)
-            .executeAsOneOrNull()?.prefValue?.toLongOrNull() ?: 0L
-        val nilaiBaru = nilaiLama + 1
-        database.preferensiQueries.upsert(KEY_JUMLAH_DIBUKA, nilaiBaru.toString())
-        jumlah = nilaiBaru
+        val q = database.preferensiQueries
+        val lama = q.selectByKey(KEY_JUMLAH_DIBUKA)
+            .executeAsOneOrNull()?.toLongOrNull() ?: 0L
+        val baru = lama + 1
+        q.upsert(KEY_JUMLAH_DIBUKA, baru.toString())
+        jumlah = baru
     }
 
     Column(modifier = Modifier.padding(16.dp)) {
